@@ -1,268 +1,41 @@
-📱 Mobile Sales Analytics Dashboard
-## 1. Project Title / Headline
+# Mobile sales analysis
 
-📊 Mobile Sales Analytics Dashboard: Smart Insights into Smartphone Sales Performance
-A dynamic and interactive Power BI dashboard designed to analyze mobile phone sales trends, customer purchasing behavior, payment preferences, and brand performance across multiple cities and time periods.
+[Power BI report](Mobile%20Sales/Mobile_Sales.pbix) · [Excel workbook](Mobile%20Sales/Day%20-%2030%20-%20Mobile%20Sales%20Data.xlsx) · [SQL query](sales.sql) · [Python runner](analyse_sales.py)
 
-## 2. Short Description / Purpose
+**Was February really the slowest month?** It ranked last in total units, but ninth in units per day. September had the lowest daily rate. That distinction matters when planning daily staffing or comparing demand across months of different lengths.
 
-The Mobile Sales Analytics Dashboard is a visually rich and analytical Power BI report developed to monitor and evaluate smartphone sales performance across different brands, cities, payment methods, and mobile models.
+[![Mobile sales report showing monthly quantities, a city map, brands and payment methods](Mobile%20Sales/MS_Dashboard.png)](Mobile%20Sales/MS_Dashboard.png)
 
-The dashboard provides a centralized view of critical business KPIs such as:
+## What the data shows
 
-Total Sales Revenue
-Total Quantity Sold
-Average Selling Price
-Transaction Volume
-Customer Ratings
-Payment Method Trends
-Brand-wise and Model-wise Performance
+The workbook contains **3,835 transactions** and **19,150 units** across 1,096 dates from 9 October 2021 to 8 October 2024. The analysis groups each calendar month across years.
 
-This solution is ideal for:
+| Month | Units sold | Observed days | Units per day | Rank by total | Rank by daily rate |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| July | 1,700 | 93 | 18.28 | 1 | 1 |
+| March | 1,696 | 93 | 18.24 | 2 | 2 |
+| February | 1,451 | 85 | 17.07 | 12 | 9 |
+| September | 1,521 | 90 | 16.90 | 9 | 12 |
 
-Retail Sales Analysts
-Mobile Store Owners
-Business Intelligence Teams
-Marketing Strategists
-Inventory Managers
-Regional Sales Managers
+July exceeded February by **17.2%** in total units. Dividing by days with transactions reduces that gap to **7.1%**. The comparison uses unrounded rates. Promotions, prices and product availability could also affect the difference.
 
-The dashboard helps stakeholders identify high-performing products, customer preferences, and regional sales opportunities for better business decisions.
+### Reading the dashboard
 
-## 3. Tech Stack
+- Use the brand, model and payment filters to examine the monthly pattern for a subset of purchases.
+- The top cards round transaction and unit counts to 4K and 19K. The SQL output keeps the exact totals.
+- The four visible brand rows account for 15,486 units. Xiaomi accounts for the other 3,664 in the workbook.
+- The report uses Power Query for data preparation and DAX for measures. The city map, customer ratings and payment breakdown provide additional ways to explore the sales mix.
 
-The dashboard was developed using the following tools and technologies:
+## Reproduce the comparison
 
-📊 Power BI Desktop
+From the repository root, run the following commands with Python 3.10 or newer.
 
-Primary platform used to build interactive reports and dashboards.
+```bash
+python -m pip install openpyxl
+python analyse_sales.py
+python -m unittest -v
+```
 
-📂 Power Query
+The [runner](analyse_sales.py) reads the existing workbook, creates a temporary SQLite database in memory and executes [sales.sql](sales.sql). It uses only transaction ID, date, quantity and unit price. The script stores prices in integer hundredths and leaves the workbook unchanged.
 
-Used for:
-
-Data cleaning
-Data transformation
-Handling missing values
-Formatting sales records
-Preparing datasets for analysis
-🧠 DAX (Data Analysis Expressions)
-
-Implemented for:
-
-KPI calculations
-Dynamic measures
-Aggregations
-Time intelligence functions
-Conditional formatting logic
-📝 Data Modeling
-
-Relationships were established among:
-
-Sales Data
-Customer Information
-Product Details
-Payment Data
-Regional Data
-
-This enabled seamless cross-filtering and interactive drill-down analysis.
-
-📁 File Formats
-.pbix – Power BI project file
-.xlsx – Raw mobile sales dataset
-.png – Dashboard preview image
-
-## 4. Data Source
-Source:
-
-Mobile Sales Dataset (Excel-based transactional sales data)
-
-The dataset contains detailed records of:
-
-Mobile brands
-Mobile models
-Sales transactions
-Quantity sold
-Customer ratings
-Payment methods
-City-wise sales distribution
-Monthly sales trends
-Average selling prices
-
-The dataset supports detailed sales analysis across different dimensions such as geography, product category, and customer purchasing patterns.
-
-## 5. Features / Highlights
-Business Problem
-
-The smartphone retail industry operates in a highly competitive and rapidly changing environment where businesses need quick access to sales insights to optimize inventory, pricing, and marketing strategies.
-
-However, raw transactional data makes it difficult to answer key business questions such as:
-
-Which mobile brands generate the highest revenue?
-Which cities contribute the most sales?
-What payment methods are most preferred by customers?
-Which months experience peak sales activity?
-Which mobile models are top-performing?
-How do customer ratings influence product performance?
-
-Without a centralized analytical solution, identifying trends and opportunities becomes time-consuming and inefficient.
-
-Goal of the Dashboard
-
-The dashboard was designed to:
-
-Provide a complete overview of mobile sales performance.
-Enable users to analyze sales trends across cities and time periods.
-Identify top-performing mobile brands and models.
-Monitor customer purchasing behavior and payment preferences.
-Support inventory planning and strategic business decisions.
-Deliver interactive and easy-to-understand visual insights.
-Walkthrough of Key Visuals
-📌 KPI Cards (Top Section)
-
-Provides a quick overview of major business metrics:
-
-Total Quantity Sold: 19K
-Total Sales Revenue: 769M
-Total Transactions: 4K
-Average Selling Price: 40K
-
-These KPIs help management instantly evaluate overall business performance.
-
-🌍 Total Sales by City (Map Visual)
-
-Displays city-wise sales distribution across India.
-
-Key insights:
-
-Major metropolitan cities contribute significantly to total revenue.
-Helps identify strong and weak sales regions.
-Useful for regional expansion and targeted marketing.
-📈 Monthly Quantity Trend (Line Chart)
-
-Tracks total quantity sold across all months.
-
-Highlights:
-
-Seasonal sales fluctuations become easily visible.
-Identifies peak and low-performing months.
-Helps forecast future inventory demand.
-⭐ Customer Rating Analysis (Bar Chart)
-
-Breaks down customer ratings into:
-
-Good
-Average
-Poor
-
-This helps businesses:
-
-Understand customer satisfaction levels.
-Monitor product/service quality.
-Improve customer experience strategies.
-💳 Transaction by Payment Method (Pie Chart)
-
-Analyzes customer payment preferences across:
-
-UPI
-Debit Card
-Credit Card
-Cash
-
-Business value:
-
-Understand evolving payment behavior.
-Optimize payment infrastructure.
-Improve customer checkout experience.
-📱 Total Sales by Mobile Model (Bar Chart)
-
-Ranks mobile models based on sales revenue.
-
-Insights include:
-
-Best-selling smartphone models.
-Product demand trends.
-Inventory prioritization opportunities.
-📅 Day-wise Sales Trend (Line Chart)
-
-Tracks sales performance across different days of the week.
-
-Helps identify:
-
-High-conversion sales days.
-Customer shopping patterns.
-Opportunities for promotional campaigns.
-🏷️ Brand Performance Matrix (Table)
-
-Compares mobile brands using:
-
-Total Sales
-Total Quantity Sold
-
-Brands analyzed include:
-
-Apple
-Samsung
-OnePlus
-Vivo
-
-This visual clearly highlights top-performing brands contributing the highest revenue.
-
-Business Impact & Insights
-📦 Inventory Optimization
-
-Businesses can maintain optimal stock levels for high-demand mobile models and brands.
-
-🎯 Strategic Marketing
-
-Marketing teams can target:
-
-High-performing cities
-Popular payment methods
-Peak shopping periods
-
-for improved campaign effectiveness.
-
-💰 Revenue Growth Opportunities
-
-The dashboard helps decision-makers identify:
-
-Best-selling products
-Profitable markets
-High-performing customer segments
-
-leading to stronger revenue strategies.
-
-😊 Customer Experience Improvement
-
-Customer rating analysis helps businesses:
-
-Detect dissatisfaction trends
-Improve service quality
-Enhance product offerings
-📊 Better Executive Decision-Making
-
-Executives gain access to:
-
-Real-time insights
-Visual sales intelligence
-Performance comparisons
-Operational trends
-
-allowing faster and data-driven decisions.
-
-## 6. Dashboard Demo
-
-### 📊 Mobile Sales Analytics Dashboard Preview
-
-<p align="center">
-  <img src="https://raw.githubusercontent.com/rajchavan00/Moblie_Sales/refs/heads/main/Mobile%20Sales/MS_Dashboard.png" alt="Mobile Sales Dashboard" width="100%">
-</p>
-
-
-
-## 7. Conclusion
-
-The Mobile Sales Analytics Dashboard transforms raw mobile sales data into meaningful business insights through interactive visualizations and KPI-driven reporting.
-
-By combining sales trends, customer behavior, payment analysis, and product performance into a single dashboard, the solution enables businesses to improve operational efficiency, optimize inventory planning, and maximize revenue opportunities in the competitive smartphone retail market.
+The [tests](test_sales.py) check all 12 monthly quantities against the dashboard, reconcile workbook totals and verify the daily rankings. To interact with the visual filters, download the [PBIX file](Mobile%20Sales/Mobile_Sales.pbix) and open it in Power BI Desktop.
