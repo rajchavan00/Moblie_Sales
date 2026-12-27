@@ -1,12 +1,14 @@
 # Mobile sales analysis
 
-[Power BI report](Mobile%20Sales/Mobile_Sales.pbix) · [Excel workbook](Mobile%20Sales/Day%20-%2030%20-%20Mobile%20Sales%20Data.xlsx) · [SQL query](sales.sql) · [Python runner](analyse_sales.py)
+[Power BI report](Mobile%20Sales/Mobile_Sales.pbix) · [Excel workbook](Mobile%20Sales/Day%20-%2030%20-%20Mobile%20Sales%20Data.xlsx) · [SQL query](sales.sql) · [Python runner](analyse_sales.py) · [Reconciliation tests](test_sales.py)
 
 **Was February really the slowest month?** It ranked last in total units, but ninth in units per day. September had the lowest daily rate. That distinction matters when planning daily staffing or comparing demand across months of different lengths.
 
 [![Mobile sales report showing monthly quantities, a city map, brands and payment methods](Mobile%20Sales/MS_Dashboard.png)](Mobile%20Sales/MS_Dashboard.png)
 
 ## What the data shows
+
+**Reading the table** · Units per day equals the sum of quantity divided by the number of distinct observed dates for that month across all years. Multiple transactions on one date contribute just one day.
 
 The workbook contains **3,835 transactions** and **19,150 units** across 1,096 dates from 9 October 2021 to 8 October 2024. The analysis groups each calendar month across years.
 
