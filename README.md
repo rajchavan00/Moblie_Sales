@@ -6,6 +6,14 @@
 
 [![Mobile sales report showing monthly quantities, a city map, brands and payment methods](Mobile%20Sales/MS_Dashboard.png)](Mobile%20Sales/MS_Dashboard.png)
 
+
+## Project brief
+
+- **Objective** — Compare monthly sales volume and the number of units sold per observed day.
+- **Why it matters** — Staffing decisions depend on daily workload, so the comparison needs to account for differences in observed days.
+- **Approach** — Use SQL to calculate both rankings and reconcile the output against the workbook.
+- **End goal** — Show how a change in the denominator can change the business conclusion.
+
 ## What the data shows
 
 **Reading the table** · Units per day equals the sum of quantity divided by the number of distinct observed dates for that month across all years. Multiple transactions on one date contribute just one day.
